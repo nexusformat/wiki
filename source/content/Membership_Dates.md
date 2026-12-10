@@ -27,9 +27,7 @@ stated in the [constitution](NIAC.html "wikilink").
 
 ### Expire September 2027
 
--   Thomas Caswell, BNL/NSLS-2, USA
 -   Paul Millar, DESY, Germany
-
 
 ### Expire May 2028
 
@@ -51,3 +49,7 @@ stated in the [constitution](NIAC.html "wikilink").
 -   Heike Görzig, HZB, Germany
 -   Benjamin Watts, SLS, Switzerland
 -   Zdenek Matej - MAX IV, Sweden
+
+### Expire Dec 2029
+
+-   Thomas Caswell, BNL/NSLS-2, USA
