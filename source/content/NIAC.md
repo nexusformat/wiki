@@ -18,7 +18,7 @@ Current Members
 -   Sandor Brockhauser, Center for Materials Science Data (HU Berlin), Germany
 -   Benjamin Watts, Swiss Light Source, Switzerland
 -   Herbert Bernstein, CIF (*non-facility member*)
--   _Thomas Caswell, Brookhaven National Laboratory/NSLS-II, USA_
+-   Thomas Caswell, Brookhaven National Laboratory/NSLS-II, USA
 -   Bjørn Clausen, Los Alamos National Laboratory, USA
 -   Raymond Osborn, Argonne National Laboratory, USA (*non-facility member*)
 -   _Takahiro Matsumoto, Spring8, Japan_
