@@ -1,0 +1,209 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Telco 20261214</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" href="_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="_static/rubric.css" type="text/css" />
+    <script src="_static/documentation_options.js?v=b08bce9f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="icon" href="https://raw.githubusercontent.com/nexusformat/NIAC/master/NeXus_Logo/NeXus_Logo_dark_square.svg"/>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Thumbnails for Nexus files" href="Thumbnails_for_Nexus_files.html" />
+    <link rel="prev" title="Telco 20261118" href="Telco_20261118.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="Thumbnails_for_Nexus_files.html" title="Thumbnails for Nexus files"
+             accesskey="N">next</a></li>
+        <li class="right" >
+          <a href="Telco_20261118.html" title="Telco 20261118"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html"></a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="Teleconferences.html" accesskey="U">Teleconferences</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Telco 20261214</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="telco-20261214">
+<h1>Telco 20261214<a class="headerlink" href="#telco-20261214" title="Link to this heading">¶</a></h1>
+<section id="date">
+<h2>Date<a class="headerlink" href="#date" title="Link to this heading">¶</a></h2>
+<p>Monday, 14th Dec, 15:00 UTC</p>
+</section>
+<section id="connect">
+<h2>Connect<a class="headerlink" href="#connect" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Zoom videoconference</p></li>
+</ul>
+</section>
+<section id="agenda">
+<h2>Agenda<a class="headerlink" href="#agenda" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>NXDL linting and validation of application definitions</p></li>
+<li><p>Scanning probe microscopy application definition</p></li>
+<li><p>NXSAS application definition</p></li>
+<li><p>Reflectometry and instrument definitions</p></li>
+<li><p>Precession metadata for electron diffraction</p></li>
+<li><p>NXDL dimension-size notation and future topics</p></li>
+</ul>
+</section>
+<section id="present">
+<h2>Present<a class="headerlink" href="#present" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>FD</strong> (Fabio Dall’Antonia), <strong>RB</strong> (Russ Berg), <strong>AB</strong> (Aaron Brewster), <strong>WD</strong> (Wout de Nolf), <strong>RO</strong> (Raymond Osborn), <strong>PC</strong> (Peter Chang), <strong>PM</strong> (Paul Millar), <strong>LP</strong> (Lukas Pielsticker), <strong>MR</strong> (Marius Retegan), <strong>RM</strong> (Rubel Mozumder), <strong>IL</strong> (Iryana Lypova), <strong>JFM</strong> (Jean-François Moulin)</p></li>
+</ul>
+</section>
+<section id="minutes">
+<h2>Minutes<a class="headerlink" href="#minutes" title="Link to this heading">¶</a></h2>
+<section id="nxdl-linting-and-validation">
+<h3>1. NXDL linting and validation<a class="headerlink" href="#nxdl-linting-and-validation" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>RO:</strong> Demonstrated the linting features in the new NeXpy release. Linting checks the NXDL definitions behind a data file as well as the file itself. For example, it identified that NXmx places <code class="docutils literal notranslate"><span class="pre">NXsource</span></code> directly under <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>, contrary to the current base-class definitions. The tool reports such issues as warnings for already approved application definitions and errors for contributed definitions.</p></li>
+<li><p><strong>RO:</strong> Raised whether application definitions should strictly follow the group hierarchy in base classes, whether groups such as <code class="docutils literal notranslate"><span class="pre">NXprocess</span></code> should be permitted in more contexts, and whether lint results should be required before definitions are submitted for NIAC approval.</p></li>
+<li><p><strong>FD:</strong> Said consistency between application definitions and the NeXus standard should be visible, while noting that the appropriate severity (warning or error) needs discussion.</p></li>
+<li><p><strong>LP:</strong> Objected to enforcing a rule that is not clearly specified in documentation or NXDL. He cautioned against changing approved definitions that are already used by many datasets, while noting that adding appropriate groups to base classes could resolve some cases.</p></li>
+<li><p><strong>RO:</strong> Explained that the linter is advisory and that NIAC can approve a definition despite lint findings. He favored discouraging new violations while avoiding retroactively invalidating established files.</p></li>
+<li><p><strong>PM:</strong> Suggested running the linter automatically in CI for incoming definition pull requests. He also proposed a way to document and suppress specific exceptions, and noted that a deprecated base-class option could help support historical usage.</p></li>
+<li><p><strong>PC:</strong> Said the validation subgroup has not yet reached consensus on what validators should consider valid, so standardizing around one linter would be premature.</p></li>
+<li><p><strong>RO:</strong> Said he intends to keep the validator aligned with decisions from the NXDL working group. <strong>WD</strong> noted that NXDL already has mechanisms such as <code class="docutils literal notranslate"><span class="pre">ignore</span> <span class="pre">extra</span> <span class="pre">groups</span></code> and could express whether a case is valid, discouraged, or deprecated.</p></li>
+<li><p>No decision was made on strict enforcement, mandatory linting, or CI policy. The questions, including how to represent exceptions, were left for follow-up in the NXDL discussions.</p></li>
+</ul>
+</section>
+<section id="scanning-probe-microscopy-application-definition">
+<h3>2. Scanning probe microscopy application definition<a class="headerlink" href="#scanning-probe-microscopy-application-definition" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>FD:</strong> Reported reviewing the changes to <a class="reference external" href="https://github.com/nexusformat/definitions/pull/1632">nexusformat/definitions#1632</a> against the earlier comments. Most comments appear to have been addressed; he was waiting for original commenters to confirm a few remaining points.</p></li>
+<li><p><strong>RM:</strong> Had no further comments and considered the changes satisfactory. No vote or final decision on the pull request was recorded.</p></li>
+</ul>
+</section>
+<section id="nxsas-application-definition">
+<h3>3. NXSAS application definition<a class="headerlink" href="#nxsas-application-definition" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>MR:</strong> Described the updates to <a class="reference external" href="https://github.com/nexusformat/definitions/pull/1640">nexusformat/definitions#1640</a>, including a migration guide for legacy files and retaining the previous fields as deprecated. The revised subentry constraints allow a single reference while preventing nested references.</p></li>
+<li><p><strong>AB:</strong> Resolved his outstanding review comment and said that, since NIAC had already voted on the deprecation, the pull request did not need another vote; it needed approval to proceed.</p></li>
+<li><p><strong>WD:</strong> Had reviewed the changes and was ready to approve. He agreed that no additional vote was needed.</p></li>
+<li><p><strong>FD:</strong> Agreed that approval, rather than a new vote, was the next step. <strong>MR</strong> will contact Heike as a courtesy to confirm the impact on users of the legacy files before the merge.</p></li>
+</ul>
+</section>
+<section id="reflectometry-and-instrument-definitions">
+<h3>4. Reflectometry and instrument definitions<a class="headerlink" href="#reflectometry-and-instrument-definitions" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>JFM:</strong> Introduced his work at MLZ on a time-of-flight reflectometer that also supports SANS, GISANS, and diffuse scattering. Existing NeXus application categories did not describe the instrument satisfactorily, so he had drafted an instrument definition for local colleagues to review. He attended to learn about the contribution process and clarified that he was not speaking on behalf of the broader reflectometry community.</p></li>
+<li><p><strong>FD:</strong> Welcomed JFM to continue attending and to present the draft for feedback after discussing it with colleagues. No definition or proposal was reviewed at this meeting.</p></li>
+</ul>
+</section>
+<section id="precession-metadata-for-electron-diffraction">
+<h3>5. Precession metadata for electron diffraction<a class="headerlink" href="#precession-metadata-for-electron-diffraction" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>AB:</strong> Described a request from Bruker to add precession capability and metadata to NXem and NXmx. The number of beam rotations and the beam angle are needed by downstream diffraction-processing software. He is preparing a proposal, with additional provenance metadata as appropriate.</p></li>
+<li><p><strong>LP:</strong> Offered to ask colleagues at Fairmat whether they have related work and to continue the discussion through an existing email thread.</p></li>
+</ul>
+</section>
+<section id="nxdl-notation-and-future-topics">
+<h3>6. NXDL notation and future topics<a class="headerlink" href="#nxdl-notation-and-future-topics" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>RO:</strong> Noted a comment about symbols used for dimension sizes and suggested taking it to the NXDL working group rather than discussing it in this meeting.</p></li>
+<li><p><strong>WD:</strong> Agreed that the notation could be discussed at an NXDL meeting. <strong>FD</strong> noted that there had been no further NXDL meeting since the previous NIAC telco.</p></li>
+<li><p><strong>FD:</strong> Closed the meeting with holiday wishes and said the group would meet again in January.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Telco 20261214</a><ul>
+<li><a class="reference internal" href="#date">Date</a></li>
+<li><a class="reference internal" href="#connect">Connect</a></li>
+<li><a class="reference internal" href="#agenda">Agenda</a></li>
+<li><a class="reference internal" href="#present">Present</a></li>
+<li><a class="reference internal" href="#minutes">Minutes</a><ul>
+<li><a class="reference internal" href="#nxdl-linting-and-validation">1. NXDL linting and validation</a></li>
+<li><a class="reference internal" href="#scanning-probe-microscopy-application-definition">2. Scanning probe microscopy application definition</a></li>
+<li><a class="reference internal" href="#nxsas-application-definition">3. NXSAS application definition</a></li>
+<li><a class="reference internal" href="#reflectometry-and-instrument-definitions">4. Reflectometry and instrument definitions</a></li>
+<li><a class="reference internal" href="#precession-metadata-for-electron-diffraction">5. Precession metadata for electron diffraction</a></li>
+<li><a class="reference internal" href="#nxdl-notation-and-future-topics">6. NXDL notation and future topics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/wiki/issues/new">Get help</a></p>
+  </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><p>
+ <a href="http://www.nexusformat.org/">
+   <img src="https://raw.githubusercontent.com/nexusformat/NIAC/master/NeXus_Logo/NeXus_Logo_dark.svg" alt="NeXus"
+        width="150"
+        height="50"
+   >
+</a>
+<br>NeXus is developed as an international standard by scientists and programmers representing major scientific
+ facilities in Europe, Asia, Australia, and North America in order to facilitate greater cooperation in the
+ analysis and visualization of neutron, x-ray, and muon data.
+<br><a href="http://www.nexusformat.org/">Home</a>
+<br><a href="https://github.com/nexusformat">GitHub Organisation</a>
+<br>© 2025 <a href="http://www.nexusformat.org/NIAC.html">NIAC</a>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="Thumbnails_for_Nexus_files.html" title="Thumbnails for Nexus files"
+             >next</a></li>
+        <li class="right" >
+          <a href="Telco_20261118.html" title="Telco 20261118"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html"></a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="Teleconferences.html" >Teleconferences</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Telco 20261214</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, NIAC.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    </div>
+  </body>
+</html>
