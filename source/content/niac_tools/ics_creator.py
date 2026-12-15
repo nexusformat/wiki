@@ -19,6 +19,7 @@ DEFAULT_CALENDAR_NAME = "Export"
 DEFAULT_CALENDAR_TIMEZONE = "UTC"
 DEFAULT_UID_DOMAIN = "nexusformat.org"
 DEFAULT_PASSWORD = "nexus"
+DEFAULT_SENDER_NAME = "Russ"
 DEFAULT_REMINDER_MINUTES = 30
 DEFAULT_STATUS = "CONFIRMED"
 DEFAULT_TRANSPARENCY = "TRANSPARENT"
@@ -89,6 +90,43 @@ def build_description(
 		f"Zoom link: {clean_link}\n"
 		f"Meeting ID: {meeting_id}\n"
 		f"Password: {password}"
+	)
+
+
+def build_invite_email(
+	*,
+	start: datetime,
+	zoom_link: str,
+	meeting_id: str,
+	password: str = DEFAULT_PASSWORD,
+	sender_name: str = DEFAULT_SENDER_NAME,
+) -> str:
+	if start.tzinfo is None or start.utcoffset() is None:
+		raise ValueError("Datetime values must be timezone-aware.")
+	clean_link = zoom_link.strip()
+	if not clean_link:
+		raise ValueError("zoom_link is required.")
+	utc_start = start.astimezone(UTC)
+	day = utc_start.day
+	suffix = "th" if 11 <= day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+	return (
+		"Hi Everyone!\n\n"
+		"The NeXus International Advisory Committee (NIAC) monthly teleconferences "
+		"are open to anyone in the NeXus community that has a question or a concern,\n"
+		"if you would like to join the call please follow the information below.\n\n"
+		f"Our NeXus Telco in {utc_start:%B} will be held on "
+		f"{utc_start:%A}, {utc_start:%b} {day}{suffix} at {utc_start:%H:%M} UTC. "
+		"Check your local time to avoid scheduling surprises!\n\n"
+		"You can log in via zoom:\n\n"
+		f"{clean_link}\n\n"
+		f"Meeting ID: {meeting_id}\n"
+		f"Passcode: {password}\n\n"
+		"Cheers,\n"
+		f"{sender_name}\n\n"
+		"_______________________________________________\n"
+		"NeXus-committee mailing list\n"
+		"NeXus-committee@nexusformat.org\n"
+		"https://lists.nexusformat.org/mailman/listinfo/nexus-committee\n"
 	)
 
 
@@ -176,7 +214,7 @@ def write_telco_ics(output_path: str | Path, **invite_kwargs: object) -> str:
 
 
 def main() -> None:
-	parser = ArgumentParser(description="Generate a NeXus telco .ics file.")
+	parser = ArgumentParser(description="Generate a NeXus telco .ics file and print invite email text.")
 	parser.add_argument("--output", required=True, help="Path to the .ics file to write.")
 	parser.add_argument("--start", required=True, help="Start timestamp in ISO-8601 format.")
 	parser.add_argument("--end", help="Optional end timestamp in ISO-8601 format.")
@@ -186,16 +224,18 @@ def main() -> None:
 	parser.add_argument("--summary", default=DEFAULT_TITLE, help="Meeting title.")
 	parser.add_argument("--meeting-id", required=True, help="Meeting ID text.")
 	parser.add_argument("--password", default=DEFAULT_PASSWORD, help="Meeting password text.")
+	parser.add_argument("--sender-name", default=DEFAULT_SENDER_NAME, help="Sender name in the email signature (default: Russ).")
 	parser.add_argument("--calendar-name", default=DEFAULT_CALENDAR_NAME, help="Calendar name.")
 	parser.add_argument("--calendar-timezone", default=DEFAULT_CALENDAR_TIMEZONE, help="Calendar timezone label.")
 	parser.add_argument("--reminder-minutes", type=int, default=DEFAULT_REMINDER_MINUTES, help="Reminder lead time in minutes.")
 	parser.add_argument("--reminder-email", default="", help="Optional email recipient for the email alarm.")
 	parser.add_argument("--sequence", type=int, default=0, help="Sequence number for event updates.")
 	args = parser.parse_args()
+	start = _parse_iso_datetime(args.start)
 
 	write_telco_ics(
 		output_path=args.output,
-		start=_parse_iso_datetime(args.start),
+		start=start,
 		end=_parse_iso_datetime(args.end) if args.end else None,
 		duration=timedelta(minutes=args.duration_minutes),
 		zoom_link=args.zoom_link,
@@ -209,6 +249,13 @@ def main() -> None:
 		reminder_email=args.reminder_email or None,
 		sequence=args.sequence,
 	)
+	print(build_invite_email(
+		start=start,
+		zoom_link=args.zoom_link,
+		meeting_id=args.meeting_id,
+		sender_name=args.sender_name,
+		password=args.password,
+	), end="")
 
 
 if __name__ == "__main__":
