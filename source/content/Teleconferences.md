@@ -19,6 +19,8 @@ in the corresponding agenda page below.
 We aim to publish an agenda a few days in advance of the meetings. 
 
 ### 2026
+[Telco 20261214](Telco_20261214.html "wikilink") Monday, 14th Dec, 15:00 UTC
+
 [Telco 20261118](Telco_20261118.html "wikilink") Wednesday, 18th Nov, 15:00 UTC
 
 [Telco 20261026](Telco_20261026.html "wikilink") Monday, 26th Oct, 15:00 UTC
