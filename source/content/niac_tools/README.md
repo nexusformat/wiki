@@ -7,6 +7,14 @@ are convenient to the role can be passed on in a formal location.
 
 `ics_creator.py` is a small telco-specific helper which can be used to generate .ics
 meeting files that mail recipients can add to their calendars as a convenience.
+After writing the file, it prints a ready-to-copy meeting invitation email to
+the console, including the NIAC introduction, Zoom details, signature, and
+mailing-list footer. The month, weekday, date, and time are derived from `--start`
+and converted to UTC; `--zoom-link`, `--meeting-id`, and `--password` supply the
+connection details (the password defaults to `nexus`).
+Use `--sender-name "Alex Smith"` to replace `Russ` in the email signature.
+If omitted, the sender name remains `Russ`. This only affects the email text,
+not the `.ics` file.
 
 The intent is simple:
 - only the start date/time changes
@@ -38,6 +46,7 @@ That command uses these defaults automatically:
 - title: `NeXus Telco`
 - duration: `60` minutes from the CLI default
 - password: `nexus`
+- sender name: `Russ`
 - calendar name: `Export`
 - timezone label: `UTC`
 - reminder: `30` minutes
@@ -58,6 +67,20 @@ write_telco_ics(
 )
 ```
 
+For email text without writing a file, use `build_invite_email` from Python:
+
+```python
+from datetime import UTC, datetime
+from ics_creator import build_invite_email
+
+print(build_invite_email(
+    start=datetime(2026, 11, 18, 15, 0, tzinfo=UTC),
+    zoom_link="https://example.com/zoom",
+    meeting_id="408 741 2505",
+    sender_name="Alex Smith",
+), end="")
+```
+
 Optional values:
 - `end`
 - `duration`
@@ -76,4 +99,3 @@ python ./ics_creator.py --output ./telco.ics --start "2026-10-15T16:00:00+00:00"
 ```
 
 For a brand-new invite, do not pass `--uid`; the script will generate one automatically.
-
